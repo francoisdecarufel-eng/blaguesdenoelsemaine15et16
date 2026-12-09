@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blagues de Noël — Noël en blagues (2e cycle du primaire)</title>
+    
+    <!-- Chargement de Tailwind CSS pour la mise en page responsive et les utilitaires -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Polices pédagogiques haute lisibilité (Fredoka pour les titres ludiques, Nunito pour une lecture fluide au primaire) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        noel: {
+                            red: '#E11D48',
+                            redDark: '#9F1239',
+                            green: '#059669',
+                            greenDark: '#065F46',
+                            gold: '#F59E0B',
+                            goldLight: '#FEF3C7',
+                            ice: '#E0F2FE',
+                            sky: '#0284C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés et animations pédagogiques fluides */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at top center, #eff6ff 0%, #dbeafe 45%, #bfdbfe 100%);
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Flocons d'arrière-plan doux et non distrayants */
+        .snowflake-bg {
+            position: fixed;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.75);
+            pointer-events: none;
+            z-index: 0;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Transition d'entrée des cartes de blagues */
+        @keyframes cardSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-card-enter {
+            animation: cardSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animation humoristique élastique lors de la révélation de la chute */
+        @keyframes punchlinePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.65) rotate(-2deg);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.05) rotate(1deg);
+            }
+            80% {
+                transform: scale(0.98) rotate(-0.5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .animate-punchline {
+            animation: punchlinePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Flottement doux pour les éléments SVG */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .svg-float {
+            animation: gentleFloat 3.2s ease-in-out infinite;
+        }
+
+        @keyframes gentleWiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .svg-wiggle {
+            transform-origin: center;
+            animation: gentleWiggle 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.7)); }
+            50% { filter: drop-shadow(0 0 18px rgba(239, 68, 68, 1)); }
+        }
+
+        .rudolph-glow {
+            animation: pulseGlow 1s ease-in-out infinite;
+        }
+
+        /* Bouton tactile effet 3D adapté au TNI / TBI */
+        .btn-3d {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+
+        /* Barre de défilement discrète pour les onglets sur petits écrans */
+        .tabs-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .tabs-scroll::-webkit-scrollbar-track {
+            background: rgba(226, 232, 240, 0.5);
+            border-radius: 999px;
+        }
+        .tabs-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.6);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 relative">
+
+    <!-- Conteneur d'arrière-plan pour les flocons de neige -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Canvas pour les confettis festifs lors de la révélation -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Conteneur principal centré optimisé pour affichage 16:9 en classe -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex flex-col min-h-screen justify-between gap-2 sm:gap-3">
+
+        <!-- ===================================================================== -->
+        <!-- 1. EN-TÊTE DE L'ACTIVITÉ (TITRE, SOUS-TITRE, CONTRÔLES CLASSE)        -->
+        <!-- ===================================================================== -->
+        <header class="bg-white/95 backdrop-blur-md rounded-2xl shadow-md border-2 border-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- Emblème festif vectoriel -->
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center shadow-inner border-2 border-amber-300 shrink-0">
+                    <span class="text-2xl sm:text-3xl" role="img" aria-label="Père Noël">🎅</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-rose-600 tracking-tight leading-none">
+                            Blagues de Noël
+                        </h1>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            Noël en blagues
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+                        2e cycle du primaire • Lecture interactive &amp; humour
+                    </p>
+                </div>
+            </div>
+
+            <!-- Boutons utilitaires pour l'enseignant (Audio & Plein écran TNI) -->
+            <div class="flex items-center gap-2">
+                <button id="btn-sound" type="button" aria-label="Activer ou couper les effets sonores"
+                    class="btn-3d flex items-center gap-2 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-100 hover:bg-sky-200 text-sky-900 border-b-4 border-sky-300">
+                    <span id="sound-icon" class="text-base sm:text-lg">🔊</span>
+                    <span id="sound-label" class="hidden sm:inline">Son activé</span>
+                </button>
+
+                <button id="btn-fullscreen" type="button" aria-label="Mode plein écran"
+                    class="btn-3d flex items-center gap-2 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 border-b-4 border-slate-300"
+                    title="Afficher en plein écran (idéal pour TNI)">
+                    <span class="text-base sm:text-lg">⛶</span>
+                    <span class="hidden md:inline">Plein écran</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- 2 & 3. CARTE PRINCIPALE DE LA BLAGUE (ILLUSTRATION + QUESTION + CHUTE) -->
+        <!-- ===================================================================== -->
+        <main id="joke-card-container" class="flex-1 flex flex-col bg-white rounded-3xl shadow-xl border-4 border-white overflow-hidden">
+            
+            <!-- Zone supérieure : IMAGE PRINCIPALE (Illustration vectorielle animée sur mesure) -->
+            <div class="relative w-full h-44 sm:h-56 md:h-64 lg:h-72 bg-gradient-to-b from-sky-100 via-blue-50 to-white border-b-2 border-slate-100 flex items-center justify-center overflow-hidden">
+                <!-- Badge de style pédagogique en haut à gauche -->
+                <div id="joke-style-badge" class="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 shadow-sm border border-sky-200 text-xs sm:text-sm font-extrabold text-sky-800">
+                    <span id="style-icon">🎄</span>
+                    <span id="style-text">Devinette de Noël</span>
+                </div>
+
+                <!-- Numéro de carte décoratif en haut à droite -->
+                <div id="card-number-pill" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-3 py-1 rounded-full bg-rose-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
+                    #1
+                </div>
+
+                <!-- Conteneur de l'illustration SVG dynamique -->
+                <div id="illustration-stage" class="w-full h-full flex items-center justify-center p-2 sm:p-4">
+                    <!-- L'illustration SVG spécifique à la blague est injectée ici par JS -->
+                </div>
+            </div>
+
+            <!-- Zone centrale : TEXTE DE LA BLAGUE & BOUTON / RÉPONSE CACHÉE -->
+            <div class="flex-1 flex flex-col items-center justify-center px-5 sm:px-10 py-4 sm:py-6 text-center bg-white">
+                
+                <!-- Question / Mise en situation (Toujours visible) -->
+                <div class="max-w-4xl w-full mb-4 sm:mb-5">
+                    <p id="joke-question" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800 leading-snug">
+                        <!-- Question injectée dynamiquement -->
+                    </p>
+                </div>
+
+                <!-- ZONE DE SUSPENSE INVIOLABLE : Bouton de révélation OU Réponse dévoilée -->
+                <div id="interaction-zone" class="w-full max-w-3xl min-h-[84px] sm:min-h-[96px] flex items-center justify-center">
+                    <!-- État initial strict : uniquement le bouton "Voir la réponse". La chute n'est jamais présente au chargement. -->
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- 4 & 5. BARRE DE NAVIGATION (PRÉCÉDENTE / PROGRESSION / SUIVANTE + ONGLETS) -->
+        <!-- ===================================================================== -->
+        <footer class="bg-white/95 backdrop-blur-md rounded-2xl shadow-md border-2 border-white px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col gap-2.5">
+            
+            <!-- Ligne 1 : Bouton Précédente | Indicateur de progression | Bouton Suivante -->
+            <div class="flex items-center justify-between gap-3">
+                <button id="btn-prev" type="button"
+                    class="btn-3d flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl font-display font-bold text-sm sm:text-lg bg-sky-500 hover:bg-sky-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:border-slate-300 disabled:cursor-not-allowed text-white border-b-4 border-sky-700 shadow-sm min-w-[130px] sm:min-w-[165px]">
+                    <span>◀</span>
+                    <span>Précédente</span>
+                </button>
+
+                <!-- Indicateur de progression central -->
+                <div class="flex flex-col items-center flex-1 max-w-xs">
+                    <div id="progress-text" class="font-display font-bold text-base sm:text-xl text-slate-800">
+                        Blague 1 sur 20
+                    </div>
+                    <!-- Barre visuelle de progression -->
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-1 border border-slate-300/60">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500 rounded-full transition-all duration-300" style="width: 5%;"></div>
+                    </div>
+                </div>
+
+                <button id="btn-next" type="button"
+                    class="btn-3d flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl font-display font-bold text-sm sm:text-lg bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:border-slate-300 disabled:cursor-not-allowed text-white border-b-4 border-emerald-700 shadow-sm min-w-[130px] sm:min-w-[165px]">
+                    <span>Suivante</span>
+                    <span>▶</span>
+                </button>
+            </div>
+
+            <!-- Ligne 2 : Onglets numérotés permanents (1 à 20) -->
+            <nav aria-label="Navigation par numéro de blague" class="border-t border-slate-200/80 pt-2">
+                <div id="tabs-container" class="tabs-scroll flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto pb-1 px-1">
+                    <!-- Les 20 onglets numérotés sont générés ici -->
+                </div>
+            </nav>
+
+        </footer>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- LOGIQUE APPLICATIVE, MOTEUR SONORE WEB AUDIO & ILLUSTRATIONS SVG          -->
+    <!-- ========================================================================= -->
+    <script>
+        /**
+         * 1. MOTEUR D'EFFETS SONORES HUMORISTIQUES (100% Web Audio API - Sans dépendance externe)
+         * Génère des sons festifs et comiques instantanés adaptés à une salle de classe.
+         */
+        class SoundEffects {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                if (this.enabled) {
+                    this.init();
+                    this.playJingle();
+                }
+                return this.enabled;
+            }
+
+            // Petit son doux de navigation
+            playPop() {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } catch (e) { /* Ignorer si l'audio n'est pas encore débloqué */ }
+            }
+
+            // Son humoristique lors de la révélation ("Boing" joyeux + carillon festif + "Ba-dum-tss")
+            playRevealComedy() {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+
+                    // 1. Boing / Glissando ascendant comique
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.exponentialRampToValueAtTime(620, now + 0.16);
+                    osc.frequency.exponentialRampToValueAtTime(490, now + 0.24);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.36);
+
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+
+                    // 2. Accord de clochettes festives (Do - Mi - Sol - Do aigu)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const bellOsc = this.ctx.createOscillator();
+                        const bellGain = this.ctx.createGain();
+                        bellOsc.type = 'sine';
+                        const startTime = now + 0.18 + idx * 0.065;
+                        bellOsc.frequency.setValueAtTime(freq, startTime);
+                        bellGain.gain.setValueAtTime(0.12, startTime);
+                        bellGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
+                        bellOsc.connect(bellGain);
+                        bellGain.connect(this.ctx.destination);
+                        bellOsc.start(startTime);
+                        bellOsc.stop(startTime + 0.45);
+                    });
+                } catch (e) { /* Sécurité navigateur */ }
+            }
+
+            // Carillon doux lors de l'activation du son
+            playJingle() {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    [659.25, 880].forEach((freq, i) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.3);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + i * 0.1);
+                        osc.stop(now + i * 0.1 + 0.3);
+                    });
+                } catch (e) {}
+            }
+        }
+
+        const soundFX = new SoundEffects();
+
+        /**
+         * 2. BIBLIOTHÈQUE D'ILLUSTRATIONS VECTORIELLES SUR MESURE (20 SCÈNES EXPRESSIVES)
+         * Chaque scène possède un état initial (qui préserve 100% du suspense) et une réaction
+         * visuelle humoristique déclenchée uniquement après le clic sur "Voir la réponse".
+         */
+        function getJokeSVG(id, revealed) {
+            // Décor commun chaleureux de scène (sol enneigé + lumière douce)
+            const baseBackdrop = `
+                <defs>
+                    <radialGradient id="stageGlow" cx="50%" cy="45%" r="55%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.2"/>
+                    </radialGradient>
+                    <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#bae6fd"/>
+                    </linearGradient>
+                </defs>
+                <ellipse cx="300" cy="145" rx="230" ry="110" fill="url(#stageGlow)"/>
+                <path d="M 30 225 Q 300 185 570 225 L 570 250 L 30 250 Z" fill="url(#snowHill)"/>
+            `;
+
+            switch (id) {
+                case 1: // Sapin chez le coiffeur
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Fauteuil de salon de coiffure -->
+                        <rect x="275" y="185" width="50" height="25" rx="6" fill="#64748b"/>
+                        <rect x="255" y="205" width="90" height="12" rx="6" fill="#334155"/>
+                        <!-- Sapin client -->
+                        <g class="svg-float">
+                            <polygon points="300,45 250,115 350,115" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+                            <polygon points="300,80 235,155 365,155" fill="#15803d" stroke="#14532d" stroke-width="3"/>
+                            <polygon points="300,115 220,190 380,190" fill="#166534" stroke="#14532d" stroke-width="3"/>
+                            <!-- Cape rayée de coiffure -->
+                            <path d="M 248 145 Q 300 135 352 145 L 368 192 Q 300 202 232 192 Z" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+                            <path d="M 268 143 L 260 194 M 300 140 L 300 197 M 332 143 L 340 194" stroke="#38bdf8" stroke-width="3"/>
+                            <!-- Yeux expressifs -->
+                            <circle cx="286" cy="112" r="6" fill="white"/><circle cx="288" cy="112" r="3" fill="#0f172a"/>
+                            <circle cx="314" cy="112" r="6" fill="white"/><circle cx="316" cy="112" r="3" fill="#0f172a"/>
+                            <path d="M 290 125 Q 300 134 310 125" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <!-- Ciseaux et peigne -->
+                        <g transform="translate(385, 75)" class="svg-wiggle">
+                            <circle cx="15" cy="55" r="12" fill="none" stroke="#e11d48" stroke-width="5"/>
+                            <circle cx="42" cy="55" r="12" fill="none" stroke="#e11d48" stroke-width="5"/>
+                            <line x1="20" y1="45" x2="45" y2="10" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="37" y1="45" x2="12" y2="10" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+                        </g>
+                        ${revealed ? `
+                            <!-- Effet révélation : petites pointes coupées et étincelles -->
+                            <g class="animate-punchline">
+                                <polygon points="210,165 222,155 225,170" fill="#22c55e"/>
+                                <polygon points="380,155 392,165 376,172" fill="#22c55e"/>
+                                <text x="300" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#e11d48">✂️ Clic-clac ! ✨</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 2: // Bonhomme de neige au cinéma
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Rideaux rouges de cinéma -->
+                        <path d="M 40 15 Q 110 110 65 220 L 40 220 Z" fill="#be123c"/>
+                        <path d="M 560 15 Q 490 110 535 220 L 560 220 Z" fill="#be123c"/>
+                        <!-- Bonhomme de neige spectateur -->
+                        <g class="svg-float">
+                            <circle cx="300" cy="175" r="45" fill="white" stroke="#bae6fd" stroke-width="3"/>
+                            <circle cx="300" cy="105" r="34" fill="white" stroke="#bae6fd" stroke-width="3"/>
+                            <!-- Lunettes 3D Rouge/Bleu -->
+                            <rect x="268" y="92" width="64" height="18" rx="4" fill="#1e293b"/>
+                            <rect x="272" y="95" width="24" height="12" rx="2" fill="#ef4444"/>
+                            <rect x="304" y="95" width="24" height="12" rx="2" fill="#3b82f6"/>
+                            <!-- Nez carotte -->
+                            <polygon points="300,108 326,114 300,118" fill="#f97316"/>
+                            <!-- Seau de pop-corn -->
+                            <polygon points="345,145 385,145 378,195 352,195" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                            <line x1="358" y1="145" x2="360" y2="195" stroke="#ef4444" stroke-width="5"/>
+                            <line x1="372" y1="145" x2="370" y2="195" stroke="#ef4444" stroke-width="5"/>
+                            <circle cx="355" cy="140" r="8" fill="#fffbeb"/><circle cx="368" cy="137" r="9" fill="#fef9c3"/><circle cx="378" cy="142" r="7" fill="#fffbeb"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="190" y="95" font-size="24">❄️ Brrr !</text>
+                                <text x="415" y="95" font-size="24">🧊✨</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 3: // Légume préféré des rennes
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Renne gourmet -->
+                        <g transform="translate(215, 45)" class="svg-float">
+                            <!-- Bois -->
+                            <path d="M 35 45 L 20 10 M 25 25 L 10 22 M 75 45 L 90 10 M 85 25 L 100 22" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Tête -->
+                            <ellipse cx="55" cy="85" rx="36" ry="42" fill="#b45309"/>
+                            <ellipse cx="55" cy="100" rx="24" ry="20" fill="#fde68a"/>
+                            <circle cx="55" cy="92" r="9" fill="#dc2626"/>
+                            <circle cx="42" cy="74" r="5" fill="white"/><circle cx="43" cy="74" r="2.5" fill="#0f172a"/>
+                            <circle cx="68" cy="74" r="5" fill="white"/><circle cx="67" cy="74" r="2.5" fill="#0f172a"/>
+                            <path d="M 45 108 Q 55 116 65 108" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <!-- Assiette mystère / Chou-fleur révélé -->
+                        <g transform="translate(360, 130)">
+                            <ellipse cx="55" cy="65" rx="58" ry="14" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                            ${revealed ? `
+                                <!-- Chou-fleur flocon -->
+                                <g class="animate-punchline">
+                                    <path d="M 22 55 Q 15 30 38 28 Q 55 12 72 28 Q 95 30 88 55 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+                                    <path d="M 20 55 Q 35 70 55 62 Q 75 70 90 55" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                                    <text x="55" y="10" text-anchor="middle" font-size="22">❄️🥦❄️</text>
+                                </g>
+                            ` : `
+                                <!-- Cloche de restaurant mystère -->
+                                <path d="M 12 62 A 43 43 0 0 1 98 62 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                                <circle cx="55" cy="16" r="7" fill="#f59e0b"/>
+                                <text x="55" y="48" text-anchor="middle" font-size="24" font-weight="bold" fill="#78350f">?</text>
+                            `}
+                        </g>
+                    </svg>`;
+
+                case 4: // Père Noël à l'école des lutins
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Tableau vert d'école -->
+                        <rect x="130" y="25" width="340" height="135" rx="12" fill="#065f46" stroke="#b45309" stroke-width="8"/>
+                        <text x="210" y="75" font-family="Fredoka" font-size="26" fill="#fef08a" font-weight="bold">100 % ✨</text>
+                        <text x="175" y="115" font-family="Nunito" font-size="18" fill="white" font-weight="bold">Ho! Ho! Ho! = A+</text>
+                        <!-- Père Noël élève studieux -->
+                        <g transform="translate(320, 65)" class="svg-float">
+                            <circle cx="65" cy="70" r="32" fill="#fed7aa"/>
+                            <!-- Bonnet -->
+                            <path d="M 33 58 Q 65 10 105 55 Z" fill="#e11d48"/>
+                            <rect x="30" y="52" width="70" height="12" rx="6" fill="white"/>
+                            <circle cx="107" cy="56" r="9" fill="white"/>
+                            <!-- Barbe et yeux -->
+                            <path d="M 35 72 Q 65 118 95 72 Q 65 82 35 72 Z" fill="white"/>
+                            <circle cx="54" cy="64" r="3.5" fill="#0f172a"/><circle cx="76" cy="64" r="3.5" fill="#0f172a"/>
+                            <circle cx="65" cy="72" r="5" fill="#fb7185"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="220" y="145" font-size="38">🎁🌟</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 5: // Bonhomme de neige qui a très chaud
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Grand soleil brillant -->
+                        <g transform="translate(460, 55)" class="svg-wiggle">
+                            <circle cx="0" cy="0" r="32" fill="#facc15" stroke="#f59e0b" stroke-width="4"/>
+                            <text x="0" y="7" text-anchor="middle" font-size="22">😎</text>
+                        </g>
+                        ${revealed ? `
+                            <!-- Révélation : Une flaque d'eau souriante avec le chapeau et la carotte ! -->
+                            <g class="animate-punchline">
+                                <ellipse cx="300" cy="205" rx="115" ry="22" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                                <ellipse cx="275" cy="202" rx="35" ry="7" fill="#bae6fd"/>
+                                <!-- Chapeau flottant -->
+                                <rect x="265" y="168" width="44" height="24" rx="4" fill="#1e293b"/>
+                                <rect x="253" y="188" width="68" height="7" rx="3" fill="#1e293b"/>
+                                <!-- Carotte flottante -->
+                                <polygon points="325,196 355,192 328,204" fill="#f97316"/>
+                                <text x="300" y="145" text-anchor="middle" font-size="26" font-weight="bold" fill="#0284c7">💧 Plouf ! 💧</text>
+                            </g>
+                        ` : `
+                            <!-- Avant révélation : Bonhomme de neige qui transpire sous le soleil -->
+                            <g class="svg-float">
+                                <circle cx="300" cy="175" r="44" fill="white" stroke="#bae6fd" stroke-width="3"/>
+                                <circle cx="300" cy="108" r="32" fill="white" stroke="#bae6fd" stroke-width="3"/>
+                                <rect x="278" y="54" width="44" height="24" rx="4" fill="#1e293b"/>
+                                <rect x="266" y="75" width="68" height="7" rx="3" fill="#1e293b"/>
+                                <polygon points="300,108 326,113 300,117" fill="#f97316"/>
+                                <circle cx="290" cy="100" r="3.5" fill="#0f172a"/><circle cx="310" cy="100" r="3.5" fill="#0f172a"/>
+                                <!-- Gouttes de sueur -->
+                                <path d="M 255 95 Q 250 105 255 108 Q 260 105 255 95 Z" fill="#38bdf8"/>
+                                <path d="M 345 102 Q 340 112 345 115 Q 350 112 345 102 Z" fill="#38bdf8"/>
+                            </g>
+                        `}
+                    </svg>`;
+
+                case 6: // Deux cadeaux de Noël
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Cadeau 1 (Rouge et Or) -->
+                        <g transform="translate(185, 95)" class="svg-float">
+                            <rect x="0" y="20" width="90" height="90" rx="12" fill="#e11d48" stroke="#9f1239" stroke-width="3"/>
+                            <rect x="38" y="20" width="14" height="90" fill="#facc15"/>
+                            <rect x="0" y="58" width="90" height="14" fill="#facc15"/>
+                            <path d="M 45 20 C 20 -5, 10 20, 45 20 C 80 20, 70 -5, 45 20" fill="none" stroke="#facc15" stroke-width="6"/>
+                            <!-- Yeux rigolos -->
+                            <circle cx="28" cy="45" r="7" fill="white"/><circle cx="30" cy="45" r="3.5" fill="#0f172a"/>
+                            <circle cx="62" cy="45" r="7" fill="white"/><circle cx="64" cy="45" r="3.5" fill="#0f172a"/>
+                        </g>
+                        <!-- Cadeau 2 (Vert et Or) -->
+                        <g transform="translate(325, 105)" class="svg-wiggle">
+                            <rect x="0" y="20" width="85" height="80" rx="12" fill="#059669" stroke="#065f46" stroke-width="3"/>
+                            <rect x="36" y="20" width="13" height="80" fill="#facc15"/>
+                            <rect x="0" y="54" width="85" height="13" fill="#facc15"/>
+                            <path d="M 42 20 C 18 -5, 8 20, 42 20 C 76 20, 66 -5, 42 20" fill="none" stroke="#facc15" stroke-width="6"/>
+                            <circle cx="25" cy="42" r="7" fill="white"/><circle cx="23" cy="42" r="3.5" fill="#0f172a"/>
+                            <circle cx="60" cy="42" r="7" fill="white"/><circle cx="58" cy="42" r="3.5" fill="#0f172a"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="300" y="65" text-anchor="middle" font-size="28">🎀💬🎀</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 7: // Lutins et télé-patins
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Lutin souriant -->
+                        <g transform="translate(215, 50)" class="svg-float">
+                            <polygon points="55,5 20,60 90,60" fill="#059669"/>
+                            <circle cx="55" cy="5" r="8" fill="#facc15"/>
+                            <circle cx="55" cy="82" r="28" fill="#fed7aa"/>
+                            <circle cx="45" cy="78" r="3.5" fill="#0f172a"/><circle cx="65" cy="78" r="3.5" fill="#0f172a"/>
+                            <path d="M 45 92 Q 55 102 65 92" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <!-- Patin à glace utilisé comme combiné -->
+                        <g transform="translate(335, 85)" class="svg-wiggle">
+                            <path d="M 15 20 L 45 20 L 45 65 Q 75 65 75 85 L 15 85 Z" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+                            <line x1="10" y1="95" x2="82" y2="95" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="25" y1="85" x2="25" y2="95" stroke="#94a3b8" stroke-width="4"/>
+                            <line x1="65" y1="85" x2="65" y2="95" stroke="#94a3b8" stroke-width="4"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="320" y="65" font-size="26">📡⛸️🎶</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 8: // Poisson préféré du Père Noël
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Trou de pêche sur la banquise -->
+                        <ellipse cx="300" cy="175" rx="135" ry="38" fill="#0284c7" stroke="#7dd3fc" stroke-width="5"/>
+                        <ellipse cx="300" cy="180" rx="115" ry="26" fill="#0369a1"/>
+                        ${revealed ? `
+                            <!-- Raie des neiges avec bonnet de Noël -->
+                            <g transform="translate(230, 80)" class="animate-punchline">
+                                <path d="M 70 25 Q 145 55 130 85 Q 90 75 70 95 Q 50 75 10 85 Q -5 55 70 25 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                                <path d="M 70 95 Q 85 125 65 135" stroke="#0284c7" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <circle cx="58" cy="58" r="4" fill="#0f172a"/><circle cx="82" cy="58" r="4" fill="#0f172a"/>
+                                <path d="M 62 68 Q 70 75 78 68" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+                                <!-- Petit bonnet de Noël -->
+                                <polygon points="70,2 52,28 88,28" fill="#e11d48"/>
+                                <circle cx="70" cy="2" r="5" fill="white"/>
+                            </g>
+                        ` : `
+                            <!-- Canne à pêche du Père Noël -->
+                            <g class="svg-wiggle">
+                                <line x1="170" y1="60" x2="300" y2="115" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="300" y1="115" x2="300" y2="175" stroke="#f8fafc" stroke-width="2" stroke-dasharray="4 4"/>
+                                <text x="300" y="95" text-anchor="middle" font-size="28">🎣❓</text>
+                            </g>
+                        `}
+                    </svg>`;
+
+                case 9: // Tuque rouge du Père Noël dans la neige
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Gros banc de neige blanc -->
+                        <path d="M 120 215 Q 300 105 480 215 Z" fill="#ffffff" stroke="#e0f2fe" stroke-width="4"/>
+                        <!-- Tuque rouge bien visible au sommet -->
+                        <g transform="translate(255, 82)" class="svg-wiggle">
+                            <path d="M 15 55 Q 45 5 85 50 Z" fill="#e11d48" stroke="#be123c" stroke-width="3"/>
+                            <rect x="10" y="50" width="75" height="16" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                            <circle cx="88" cy="50" r="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="300" y="65" text-anchor="middle" font-size="26" font-weight="bold" fill="#e11d48">🎅 Coucou !</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 10: // L'insecte qui déteste Noël (moustique)
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Moustique emmitouflé qui grelotte -->
+                        <g transform="translate(245, 65)" class="svg-wiggle">
+                            <!-- Ailes -->
+                            <ellipse cx="32" cy="55" rx="28" ry="12" transform="rotate(-25 32 55)" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+                            <ellipse cx="78" cy="55" rx="28" ry="12" transform="rotate(25 78 55)" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+                            <!-- Corps -->
+                            <ellipse cx="55" cy="80" rx="18" ry="30" fill="#475569"/>
+                            <!-- Écharpe rouge -->
+                            <rect x="36" y="62" width="38" height="10" rx="5" fill="#e11d48"/>
+                            <!-- Tête -->
+                            <circle cx="55" cy="45" r="16" fill="#64748b"/>
+                            <!-- Antennes -->
+                            <path d="M 48 30 Q 38 10 28 15" stroke="#334155" stroke-width="3" fill="none"/>
+                            <path d="M 62 30 Q 72 10 82 15" stroke="#334155" stroke-width="3" fill="none"/>
+                            <!-- Yeux -->
+                            <circle cx="49" cy="43" r="5" fill="white"/><circle cx="49" cy="43" r="2.5" fill="#0f172a"/>
+                            <circle cx="61" cy="43" r="5" fill="white"/><circle cx="61" cy="43" r="2.5" fill="#0f172a"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="235" y="75" font-size="24">🧊</text>
+                                <text x="340" y="75" font-size="24">🧊</text>
+                                <text x="300" y="45" text-anchor="middle" font-size="22" font-weight="bold" fill="#0284c7">Brrrrr !</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 11: // Bonhomme de neige fâché
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <g class="svg-wiggle">
+                            <circle cx="300" cy="175" r="44" fill="white" stroke="#bae6fd" stroke-width="3"/>
+                            <circle cx="300" cy="108" r="33" fill="white" stroke="#bae6fd" stroke-width="3"/>
+                            <!-- Sourcils froncés -->
+                            <line x1="280" y1="92" x2="296" y2="99" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="320" y1="92" x2="304" y2="99" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="288" cy="103" r="3.5" fill="#0f172a"/><circle cx="312" cy="103" r="3.5" fill="#0f172a"/>
+                            <polygon points="300,108 326,113 300,117" fill="#f97316"/>
+                            <path d="M 288 126 Q 300 118 312 126" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="235" y="115" font-size="28">💦</text>
+                                <text x="340" y="115" font-size="28">💦</text>
+                                <ellipse cx="300" cy="212" rx="85" ry="12" fill="#38bdf8"/>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 12: // Rennes et clochettes
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Renne avec collier de clochettes dorées -->
+                        <g transform="translate(235, 35)" class="svg-float">
+                            <path d="M 40 45 L 25 10 M 80 45 L 95 10" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="85" rx="35" ry="40" fill="#b45309"/>
+                            <circle cx="60" cy="95" r="9" fill="#ef4444"/>
+                            <circle cx="47" cy="74" r="5" fill="white"/><circle cx="47" cy="74" r="2.5" fill="#0f172a"/>
+                            <circle cx="73" cy="74" r="5" fill="white"/><circle cx="73" cy="74" r="2.5" fill="#0f172a"/>
+                            <!-- Collier rouge et grelots dorés -->
+                            <path d="M 30 125 Q 60 142 90 125" stroke="#e11d48" stroke-width="10" fill="none" stroke-linecap="round"/>
+                            <circle cx="42" cy="134" r="8" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+                            <circle cx="60" cy="138" r="9" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+                            <circle cx="78" cy="134" r="8" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="190" y="150" font-size="24">🔔 Drelin !</text>
+                                <text x="380" y="150" font-size="24">📯❌</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 13: // Sapin en retard à l'école
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Sapin courant avec sac à dos -->
+                        <g transform="translate(240, 40)" class="svg-wiggle">
+                            <polygon points="60,15 15,85 105,85" fill="#16a34a"/>
+                            <polygon points="60,50 5,130 115,130" fill="#15803d"/>
+                            <polygon points="60,85 0,165 120,165" fill="#166534"/>
+                            <!-- Guirlande lumineuse emmêlée -->
+                            <path d="M 20 75 Q 60 95 100 70 M 10 115 Q 60 135 110 110 M 5 150 Q 60 170 115 145" stroke="#facc15" stroke-width="4" fill="none"/>
+                            <circle cx="35" cy="82" r="5" fill="#ef4444"/><circle cx="75" cy="80" r="5" fill="#38bdf8"/>
+                            <circle cx="45" cy="122" r="5" fill="#a855f7"/><circle cx="85" cy="118" r="5" fill="#ef4444"/>
+                            <!-- Yeux pressés -->
+                            <circle cx="48" cy="60" r="5" fill="white"/><circle cx="50" cy="60" r="2.5" fill="#0f172a"/>
+                            <circle cx="72" cy="60" r="5" fill="white"/><circle cx="74" cy="60" r="2.5" fill="#0f172a"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="300" y="34" text-anchor="middle" font-size="24">✨💡🎄💡✨</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 14: // Père Noël jamais froid
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Père Noël bien emmitouflé dans un immense manteau rouge -->
+                        <g transform="translate(230, 40)" class="svg-float">
+                            <rect x="15" y="75" width="110" height="95" rx="35" fill="#e11d48" stroke="#9f1239" stroke-width="3"/>
+                            <!-- Gros col blanc moelleux -->
+                            <ellipse cx="70" cy="78" rx="52" ry="18" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+                            <circle cx="70" cy="48" r="26" fill="#fed7aa"/>
+                            <path d="M 44 40 Q 70 0 102 38 Z" fill="#e11d48"/>
+                            <rect x="42" y="36" width="56" height="10" rx="5" fill="white"/>
+                            <circle cx="60" cy="46" r="3" fill="#0f172a"/><circle cx="80" cy="46" r="3" fill="#0f172a"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="300" y="32" text-anchor="middle" font-size="24">🧣❤️ Bien au chaud ! ❤️🧣</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 15: // Petit bonhomme de neige au lit
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Lit douillet enneigé -->
+                        <rect x="180" y="135" width="240" height="65" rx="14" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                        <rect x="180" y="110" width="22" height="95" rx="6" fill="#0369a1"/>
+                        <!-- Petit bonhomme sous la couverture -->
+                        <circle cx="235" cy="122" r="24" fill="white" stroke="#bae6fd" stroke-width="2"/>
+                        <polygon points="235,122 254,126 235,130" fill="#f97316"/>
+                        <circle cx="228" cy="116" r="3" fill="#0f172a"/><circle cx="242" cy="116" r="3" fill="#0f172a"/>
+                        <!-- Livre d'histoires -->
+                        <g transform="translate(320, 80)" class="svg-wiggle">
+                            <rect x="0" y="0" width="55" height="42" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+                            <line x1="27" y1="0" x2="27" y2="42" stroke="#ca8a04" stroke-width="2"/>
+                            <text x="14" y="26" font-size="16">📖</text>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="300" y="60" text-anchor="middle" font-size="26">👻❄️ Houuu ! ❄️👻</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 16: // Sapins bien habillés (sur leur 31)
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Calendrier 31 Décembre -->
+                        <g transform="translate(155, 65)">
+                            <rect x="0" y="0" width="75" height="85" rx="10" fill="white" stroke="#cbd5e1" stroke-width="3"/>
+                            <rect x="0" y="0" width="75" height="24" rx="8" fill="#e11d48"/>
+                            <text x="37" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="white">DÉCEMBRE</text>
+                            <text x="37" y="64" text-anchor="middle" font-family="Fredoka" font-size="34" font-weight="bold" fill="#1e293b">31</text>
+                        </g>
+                        <!-- Sapin chic avec nœud papillon et haut-de-forme -->
+                        <g transform="translate(265, 35)" class="svg-float">
+                            <polygon points="60,30 15,100 105,100" fill="#16a34a"/>
+                            <polygon points="60,65 5,145 115,145" fill="#15803d"/>
+                            <polygon points="60,100 0,180 120,180" fill="#166534"/>
+                            <!-- Chapeau haut-de-forme -->
+                            <rect x="42" y="2" width="36" height="24" rx="3" fill="#1e293b"/>
+                            <rect x="32" y="24" width="56" height="6" rx="3" fill="#1e293b"/>
+                            <!-- Nœud papillon rouge -->
+                            <polygon points="60,115 42,105 42,125" fill="#e11d48"/>
+                            <polygon points="60,115 78,105 78,125" fill="#e11d48"/>
+                            <circle cx="60" cy="115" r="5" fill="#facc15"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="435" y="115" font-size="28">🎩✨</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 17: // Chat dans un pot de peinture blanche
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Pot de peinture blanche -->
+                        <g transform="translate(245, 115)">
+                            <rect x="10" y="20" width="90" height="80" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+                            <path d="M 10 25 Q 55 45 100 25" fill="white"/>
+                        </g>
+                        ${revealed ? `
+                            <!-- Révélation : Chat blanc en forme de sapin avec étoile ! -->
+                            <g transform="translate(245, 30)" class="animate-punchline">
+                                <polygon points="55,25 18,95 92,95" fill="white" stroke="#94a3b8" stroke-width="3"/>
+                                <!-- Oreilles de chat -->
+                                <polygon points="34,42 26,18 48,34" fill="white" stroke="#94a3b8" stroke-width="2"/>
+                                <polygon points="76,42 84,18 62,34" fill="white" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="55" y="18" text-anchor="middle" font-size="22">⭐</text>
+                                <circle cx="44" cy="58" r="4" fill="#0f172a"/><circle cx="66" cy="58" r="4" fill="#0f172a"/>
+                                <polygon points="55,64 50,69 60,69" fill="#fb7185"/>
+                            </g>
+                        ` : `
+                            <!-- Avant : Petit chat curieux -->
+                            <g transform="translate(255, 50)" class="svg-wiggle">
+                                <circle cx="45" cy="48" r="28" fill="#334155"/>
+                                <polygon points="22,30 18,8 38,22" fill="#334155"/>
+                                <polygon points="68,30 72,8 52,22" fill="#334155"/>
+                                <circle cx="35" cy="44" r="5" fill="#facc15"/><circle cx="55" cy="44" r="5" fill="#facc15"/>
+                                <polygon points="45,52 40,57 50,57" fill="#fb7185"/>
+                            </g>
+                        `}
+                    </svg>`;
+
+                case 18: // Deux flocons de neige dans les airs
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Flocon gauche -->
+                        <g transform="translate(220, 105)" class="svg-float">
+                            <circle cx="0" cy="0" r="38" fill="white" stroke="#38bdf8" stroke-width="4"/>
+                            <text x="0" y="-42" text-anchor="middle" font-size="24">❄️</text>
+                            <circle cx="-10" cy="-5" r="4" fill="#0f172a"/><circle cx="10" cy="-5" r="4" fill="#0f172a"/>
+                            <path d="M -10 10 Q 0 20 10 10" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <!-- Flocon droit -->
+                        <g transform="translate(380, 115)" class="svg-wiggle">
+                            <circle cx="0" cy="0" r="38" fill="white" stroke="#0284c7" stroke-width="4"/>
+                            <text x="0" y="-42" text-anchor="middle" font-size="24">❄️</text>
+                            <circle cx="-10" cy="-5" r="4" fill="#0f172a"/><circle cx="10" cy="-5" r="4" fill="#0f172a"/>
+                            <path d="M -10 10 Q 0 20 10 10" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="300" y="95" text-anchor="middle" font-size="28">👋✨👋</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 19: // Rudolphe le renne et la crème solaire
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Panneau Pôle Nord -->
+                        <g transform="translate(150, 80)">
+                            <rect x="22" y="20" width="8" height="100" fill="#78350f"/>
+                            <rect x="0" y="10" width="85" height="28" rx="6" fill="#e11d48"/>
+                            <text x="42" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="white">PÔLE NORD</text>
+                        </g>
+                        <!-- Rudolphe -->
+                        <g transform="translate(250, 40)" class="svg-float">
+                            <path d="M 35 45 L 20 10 M 85 45 L 100 10" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="85" rx="36" ry="42" fill="#b45309"/>
+                            <circle cx="47" cy="72" r="5" fill="white"/><circle cx="47" cy="72" r="2.5" fill="#0f172a"/>
+                            <circle cx="73" cy="72" r="5" fill="white"/><circle cx="73" cy="72" r="2.5" fill="#0f172a"/>
+                            <!-- Nez rouge qui brille encore plus à la révélation -->
+                            <circle cx="60" cy="95" r="${revealed ? '15' : '10'}" fill="#ef4444" class="${revealed ? 'rudolph-glow' : ''}"/>
+                        </g>
+                        ${revealed ? `
+                            <!-- Tube de crème solaire -->
+                            <g transform="translate(385, 110)" class="animate-punchline">
+                                <rect x="0" y="15" width="38" height="58" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                                <rect x="10" y="4" width="18" height="11" rx="2" fill="white"/>
+                                <text x="19" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">SPF 50</text>
+                                <text x="19" y="-6" text-anchor="middle" font-size="22">☀️</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+
+                case 20: // Père Noël et la cheminée
+                default:
+                    return `<svg viewBox="0 0 600 250" class="w-full h-full max-h-64">
+                        ${baseBackdrop}
+                        <!-- Toit enneigé et cheminée en briques -->
+                        <polygon points="140,210 300,125 460,210" fill="#475569"/>
+                        <rect x="330" y="95" width="68" height="75" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
+                        <rect x="322" y="88" width="84" height="14" rx="4" fill="#f8fafc"/>
+                        <!-- Père Noël sur le toit -->
+                        <g transform="translate(235, 65)" class="svg-float">
+                            <circle cx="45" cy="45" r="26" fill="#fed7aa"/>
+                            <path d="M 19 36 Q 45 -2 78 34 Z" fill="#e11d48"/>
+                            <rect x="17" y="32" width="56" height="10" rx="5" fill="white"/>
+                            <path d="M 22 48 Q 45 82 68 48 Z" fill="white"/>
+                            <circle cx="36" cy="40" r="3" fill="#0f172a"/><circle cx="54" cy="40" r="3" fill="#0f172a"/>
+                        </g>
+                        ${revealed ? `
+                            <g class="animate-punchline">
+                                <text x="175" y="135" font-size="26">🔒🚨</text>
+                                <text x="364" y="75" text-anchor="middle" font-size="24">🎅⬇️✨</text>
+                            </g>
+                        ` : ''}
+                    </svg>`;
+            }
+        }
+
+        /**
+         * 3. DONNÉES PÉDAGOGIQUES DES 20 BLAGUES DE NOËL
+         * Respect strict du contenu fourni, enrichi de styles de présentation adaptés au primaire.
+         */
+        const JOKES_DATA = [
+            {
+                id: 1,
+                styleLabel: "Dialogue rigolo",
+                styleIcon: "✂️",
+                question: "Que demande un sapin de Noël chez le coiffeur ?",
+                answer: "« Juste une petite coupe aux pointes, s’il vous plaît ! »"
+            },
+            {
+                id: 2,
+                styleLabel: "Mise en scène",
+                styleIcon: "🎬",
+                question: "Que dit un bonhomme de neige quand il va au cinéma ?",
+                answer: "« J'ai hâte de voir le film, j'en ai déjà la chair de glace ! »"
+            },
+            {
+                id: 3,
+                styleLabel: "Devinette givrée",
+                styleIcon: "🦌",
+                question: "Quel est le légume préféré des rennes du père Noël ?",
+                answer: "Le chou-fleur… parce qu’il ressemble à un gros flocon de neige !"
+            },
+            {
+                id: 4,
+                styleLabel: "Question d'école",
+                styleIcon: "🏫",
+                question: "Pourquoi le père Noël a-t-il toujours de bonnes notes à l’école des lutins ?",
+                answer: "Parce qu'il est un cadeau pour ses professeurs !"
+            },
+            {
+                id: 5,
+                styleLabel: "Devinette rigolote",
+                styleIcon: "☀️",
+                question: "Comment appelle-t-on un bonhomme de neige qui a très chaud ?",
+                answer: "Une flaque d'eau !"
+            },
+            {
+                id: 6,
+                styleLabel: "Dialogue de cadeaux",
+                styleIcon: "🎁",
+                question: "Que dit un cadeau de Noël à un autre cadeau avant d’être ouvert ?",
+                answer: "« J’espère qu’on va bien s’entendre, on est dans le même papier ! »"
+            },
+            {
+                id: 7,
+                styleLabel: "Jeu de mots",
+                styleIcon: "⛸️",
+                question: "Pourquoi les lutins n’ont-ils jamais besoin de téléphones cellulaires ?",
+                answer: "Parce qu'ils communiquent par télé-patins !"
+            },
+            {
+                id: 8,
+                styleLabel: "Devinette polaire",
+                styleIcon: "🐟",
+                question: "Quel est le poisson préféré du père Noël ?",
+                answer: "La raie-ne des neiges !"
+            },
+            {
+                id: 9,
+                styleLabel: "Mystère hivernal",
+                styleIcon: "🧶",
+                question: "Pourquoi le père Noël met-il toujours une tuque rouge ?",
+                answer: "Pour ne pas perdre la tête dans la neige !"
+            },
+            {
+                id: 10,
+                styleLabel: "Devinette nature",
+                styleIcon: "🦟",
+                question: "Quel est l'insecte qui déteste le plus Noël ?",
+                answer: "Le moustique… parce qu'il se gèle les antennes !"
+            },
+            {
+                id: 11,
+                styleLabel: "Expression rigolote",
+                styleIcon: "⛄",
+                question: "Que fait un bonhomme de neige quand il est fâché ?",
+                answer: "Il fond en larmes !"
+            },
+            {
+                id: 12,
+                styleLabel: "Question magique",
+                styleIcon: "🔔",
+                question: "Pourquoi les rennes du père Noël portent-ils des clochettes ?",
+                answer: "Parce que leurs klaxons ne marchent pas !"
+            },
+            {
+                id: 13,
+                styleLabel: "Excuse d'élève",
+                styleIcon: "🎄",
+                question: "Que dit un sapin de Noël qui arrive en retard à l'école ?",
+                answer: "« Désolé, j'ai eu un problème de guirlande ! »"
+            },
+            {
+                id: 14,
+                styleLabel: "Jeu de mots",
+                styleIcon: "🧥",
+                question: "Pourquoi le père Noël n'a-t-il jamais froid ?",
+                answer: "Parce qu’il est toujours dans le coup (cou) de son gros manteau !"
+            },
+            {
+                id: 15,
+                styleLabel: "Histoire du soir",
+                styleIcon: "📖",
+                question: "Que demande un petit bonhomme de neige à son père avant d'aller dormir ?",
+                answer: "« Papa, tu peux me lire une histoire qui fait froid dans le dos ? »"
+            },
+            {
+                id: 16,
+                styleLabel: "Expression de fête",
+                styleIcon: "🎩",
+                question: "Pourquoi les sapins de Noël sont-ils toujours si bien habillés ?",
+                answer: "Parce qu'ils se mettent sur leur 31 (décembre) !"
+            },
+            {
+                id: 17,
+                styleLabel: "Jeu de mots",
+                styleIcon: "🐱",
+                question: "Comment appelle-t-on un chat qui tombe dans un pot de peinture blanche le 24 décembre ?",
+                answer: "Un chat-pin de Noël !"
+            },
+            {
+                id: 18,
+                styleLabel: "Dialogue dans les airs",
+                styleIcon: "❄️",
+                question: "Que se disent deux flocons de neige qui se rencontrent dans les airs ?",
+                answer: "« Salut, tu tombes bien ! »"
+            },
+            {
+                id: 19,
+                styleLabel: "Secret du Pôle Nord",
+                styleIcon: "🔴",
+                question: "Pourquoi Rudolphe le renne a-t-il le nez rouge ?",
+                answer: "Parce qu'il a oublié de mettre de la crème solaire au pôle Nord !"
+            },
+            {
+                id: 20,
+                styleLabel: "Mystère de la nuit",
+                styleIcon: "🏠",
+                question: "Pourquoi le père Noël passe-t-il par la cheminée ?",
+                answer: "Parce que les portes sont barrées et qu'il n'a pas le code d'alarme !"
+            }
+        ];
+
+        /**
+         * 4. GESTION DE L'ÉTAT DE L'APPLICATION (RÈGLE D'OR DU SUSPENSE)
+         */
+        let currentIndex = 0;
+        // Tableau d'état strict : toutes les réponses sont strictement masquées (false) au démarrage.
+        const revealedStates = new Array(JOKES_DATA.length).fill(false);
+
+        // Références DOM
+        const cardContainer = document.getElementById('joke-card-container');
+        const illustrationStage = document.getElementById('illustration-stage');
+        const styleIconEl = document.getElementById('style-icon');
+        const styleTextEl = document.getElementById('style-text');
+        const cardNumberPill = document.getElementById('card-number-pill');
+        const jokeQuestionEl = document.getElementById('joke-question');
+        const interactionZone = document.getElementById('interaction-zone');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const tabsContainer = document.getElementById('tabs-container');
+        const btnSound = document.getElementById('btn-sound');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+
+        /**
+         * Affiche la carte correspondant à currentIndex.
+         * Garanti 100% étanche : si revealedStates[currentIndex] est false, la réponse n'existe même pas dans le DOM.
+         */
+        function renderCurrentJoke(animateCard = true) {
+            const joke = JOKES_DATA[currentIndex];
+            const isRevealed = Boolean(revealedStates[currentIndex]);
+
+            if (animateCard) {
+                cardContainer.classList.remove('animate-card-enter');
+                void cardContainer.offsetWidth; // Force le reflow pour relancer l'animation
+                cardContainer.classList.add('animate-card-enter');
+            }
+
+            // Mise à jour des métadonnées visuelles
+            styleIconEl.textContent = joke.styleIcon;
+            styleTextEl.textContent = joke.styleLabel;
+            cardNumberPill.textContent = `#${joke.id}`;
+            jokeQuestionEl.textContent = joke.question;
+
+            // Mise à jour de l'illustration SVG (sans jamais dévoiler la chute si isRevealed === false)
+            illustrationStage.innerHTML = getJokeSVG(joke.id, isRevealed);
+
+            // Mise à jour de la zone d'interaction (Bouton vs Réponse)
+            interactionZone.innerHTML = '';
+
+            if (!isRevealed) {
+                // ÉTAT CACHÉ (PAR DÉFAUT) : Bouton "Voir la réponse" large et attrayant
+                const revealBtn = document.createElement('button');
+                revealBtn.type = 'button';
+                revealBtn.id = 'btn-reveal';
+                revealBtn.className = 'btn-3d group relative inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-2xl font-display font-bold text-lg sm:text-2xl text-white bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 border-b-4 border-rose-700 shadow-lg cursor-pointer';
+                revealBtn.innerHTML = `
+                    <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">🎁</span>
+                    <span>Voir la réponse</span>
+                `;
+                revealBtn.addEventListener('click', handleRevealAnswer);
+                interactionZone.appendChild(revealBtn);
+            } else {
+                // ÉTAT DÉVOILÉ (APRÈS ACTION VOLONTAIRE DE L'UTILISATEUR)
+                const answerCard = document.createElement('div');
+                answerCard.className = 'animate-punchline w-full bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border-2 border-emerald-400 rounded-2xl px-5 sm:px-8 py-3.5 sm:py-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3';
+                answerCard.innerHTML = `
+                    <div class="flex items-center gap-3 sm:gap-4 text-left">
+                        <span class="text-3xl sm:text-4xl shrink-0" role="img" aria-label="Rire">😂</span>
+                        <div>
+                            <span class="block text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-0.5">
+                                Réponse :
+                            </span>
+                            <p class="text-lg sm:text-2xl font-extrabold text-emerald-950 leading-snug">
+                                ${joke.answer}
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-hide-again" title="Cacher à nouveau la réponse"
+                        class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-600 border border-emerald-200 transition">
+                        🙈 Cacher
+                    </button>
+                `;
+                interactionZone.appendChild(answerCard);
+
+                // Option pratique pour l'enseignant : re-masquer la réponse pour un autre groupe
+                document.getElementById('btn-hide-again').addEventListener('click', () => {
+                    revealedStates[currentIndex] = false;
+                    soundFX.playPop();
+                    renderCurrentJoke(false);
+                    renderTabs();
+                });
+            }
+
+            // Mise à jour de la navigation et de la progression
+            updateNavigationUI();
+            renderTabs();
+        }
+
+        /**
+         * Déclenche la révélation humoristique de la réponse
+         */
+        function handleRevealAnswer() {
+            if (revealedStates[currentIndex]) return;
+            revealedStates[currentIndex] = true;
+            soundFX.playRevealComedy();
+            launchConfettiBurst();
+            renderCurrentJoke(false);
+        }
+
+        /**
+         * Met à jour les boutons Précédente / Suivante et la barre de progression
+         */
+        function updateNavigationUI() {
+            const total = JOKES_DATA.length;
+            const currentHuman = currentIndex + 1;
+
+            btnPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex === total - 1;
+
+            progressText.textContent = `Blague ${currentHuman} sur ${total}`;
+            const percent = (currentHuman / total) * 100;
+            progressBar.style.width = `${percent}%`;
+        }
+
+        /**
+         * Génère et met à jour les 20 onglets numérotés permanents
+         */
+        function renderTabs() {
+            tabsContainer.innerHTML = '';
+            JOKES_DATA.forEach((joke, idx) => {
+                const isActive = idx === currentIndex;
+                const isDone = revealedStates[idx];
+
+                const tabBtn = document.createElement('button');
+                tabBtn.type = 'button';
+                tabBtn.setAttribute('aria-label', `Aller à la blague ${joke.id}`);
+                tabBtn.textContent = joke.id;
+
+                let baseClasses = 'relative shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-display font-bold text-sm sm:text-base transition-all duration-150 flex items-center justify-center ';
+
+                if (isActive) {
+                    baseClasses += 'bg-rose-600 text-white shadow-md scale-110 ring-2 ring-amber-400 border-b-2 border-rose-800';
+                } else if (isDone) {
+                    baseClasses += 'bg-emerald-100 text-emerald-900 border border-emerald-400 hover:bg-emerald-200';
+                } else {
+                    baseClasses += 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-sky-100 hover:border-sky-300';
+                }
+
+                tabBtn.className = baseClasses;
+                tabBtn.addEventListener('click', () => {
+                    if (currentIndex !== idx) {
+                        currentIndex = idx;
+                        soundFX.playPop();
+                        renderCurrentJoke(true);
+                    }
+                });
+
+                tabsContainer.appendChild(tabBtn);
+
+                // Centrer automatiquement l'onglet actif sur mobile
+                if (isActive) {
+                    tabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+        }
+
+        /**
+         * 5. EFFET FESTIF DE CONFETTIS LORS DE LA RÉVÉLATION
+         */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let particles = [];
+        let animationFrameId = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function launchConfettiBurst() {
+            const colors = ['#e11d48', '#059669', '#f59e0b', '#0284c7', '#a855f7'];
+            const originX = window.innerWidth / 2;
+            const originY = window.innerHeight * 0.68;
+
+            for (let i = 0; i < 48; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 4 + Math.random() * 8;
+                particles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    size: 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+
+            if (!animationFrameId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            particles.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.28; // Gravité légère
+                p.rotation += p.vRot;
+                p.alpha -= 0.018;
+
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                cCtx.restore();
+            });
+
+            particles = particles.filter((p) => p.alpha > 0);
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationFrameId = null;
+            }
+        }
+
+        /**
+         * 6. FLOCONS D'ARRIÈRE-PLAN HIVERNAL
+         */
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄', '❅', '❆', '•'];
+            const count = 22;
+
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.className = 'snowflake-bg';
+                span.textContent = flakes[i % flakes.length];
+                span.style.left = `${Math.random() * 100}vw`;
+                span.style.fontSize = `${12 + Math.random() * 14}px`;
+                span.style.animationDuration = `${8 + Math.random() * 10}s`;
+                span.style.animationDelay = `${-Math.random() * 15}s`;
+                container.appendChild(span);
+            }
+        }
+
+        /**
+         * 7. ÉCOUTEURS D'ÉVÉNEMENTS (NAVIGATION, CLAVIER, AUDIO, PLEIN ÉCRAN)
+         */
+        btnPrev.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                soundFX.playPop();
+                renderCurrentJoke(true);
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentIndex < JOKES_DATA.length - 1) {
+                currentIndex++;
+                soundFX.playPop();
+                renderCurrentJoke(true);
+            }
+        });
+
+        btnSound.addEventListener('click', () => {
+            const isOn = soundFX.toggle();
+            soundIcon.textContent = isOn ? '🔊' : '🔇';
+            soundLabel.textContent = isOn ? 'Son activé' : 'Son coupé';
+            btnSound.className = isOn
+                ? 'btn-3d flex items-center gap-2 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-100 hover:bg-sky-200 text-sky-900 border-b-4 border-sky-300'
+                : 'btn-3d flex items-center gap-2 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-200 hover:bg-slate-300 text-slate-600 border-b-4 border-slate-400';
+        });
+
+        btnFullscreen.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        // Raccourcis clavier pratiques pour l'enseignant (Flèches gauche/droite et Espace)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                if (currentIndex < JOKES_DATA.length - 1) {
+                    currentIndex++;
+                    soundFX.playPop();
+                    renderCurrentJoke(true);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    soundFX.playPop();
+                    renderCurrentJoke(true);
+                }
+            } else if (e.key === ' ' && !revealedStates[currentIndex]) {
+                e.preventDefault();
+                handleRevealAnswer();
+            }
+        });
+
+        // Initialisation au chargement complet de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            renderCurrentJoke(false);
+        });
+    </script>
+</body>
+</html>
